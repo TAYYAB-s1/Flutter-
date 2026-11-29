@@ -1,31 +1,65 @@
 # 🛠️ DIYHub
 
-**DIYHub** is a comic-book styled mobile app that turns learning practical DIY skills into an adventure. Built with Flutter for a university semester mobile application project, it lets users of all ages — from curious kids to serious makers — pick up hands-on skills across electronics, home repair, woodcraft, cooking, robotics, and gardening.
+**DIYHub** is a retro-arcade styled mobile app that turns learning practical DIY skills into a game. Built with Flutter for a university semester project and presented in an Innovation & Entrepreneurship course, it helps young people in Pakistan (and beyond) pick up hands-on skills across electronics, home repair, woodcraft, cooking, robotics and gardening.
 
-Instead of plain lessons, DIYHub frames everything as **Missions** with **XP rewards**, **Rank progression** (Novice → Cadet → Master), and age-tailored **Hero Tiers**, wrapped in a bold, halftone-dotted, superhero-comic visual style.
+Instead of scattered tutorials, DIYHub frames everything as **Missions** made of ordered **Episodes**, with **XP rewards**, **Rank progression** (Novice → Cadet → Master) and age-tailored **Hero Tiers**.
 
 ---
 
 ## 📱 About the Project
 
 - **Platform:** Flutter (Android + iOS)
-- **University:** UMT (University of Management & Technology)
+- **University:** UMT (University of Management & Technology), Lahore
 - **Department:** Artificial Intelligence
 - **Semester:** Spring 2026
+- **Courses:** Mobile application project / Innovation & Entrepreneurship (business idea prototype)
 - **Project Type:** Personal Project
+
+---
+
+## 🎯 Product Vision
+
+**Problem:** Young people in Pakistan want hands-on skills, but online tutorials are scattered. There is no clear path, no progress tracking and no reward to keep learners going.
+
+**Solution:** Structured missions with step-by-step instructions, a tools checklist, XP and ranks, and content matched to the learner's age group.
+
+**Target audience:** Pakistani students and teenagers (core), plus younger kids and adults.
+
+**What makes it different:** Structured lessons + game rewards + age-based safety + local-first design (steps, tools and XP work without an account or backend).
+
+**Business model (concept, not implemented):** Free with ads, an optional premium plan, licences for schools and academies, and possible parts-kit partnerships with local sellers. Cost and revenue figures in the project presentation are estimates and assumptions.
+
+**Known risks:** low willingness to pay for apps, payment friction (few credit cards, so JazzCash/Easypaisa would be needed), strong free competition from YouTube, the need for Urdu content, and safety of tool and electricity projects (addressed with age tiers and safety tips).
 
 ---
 
 ## ✨ Core Features
 
-- **Hero Tier Onboarding** — pick your age group once (Rookie Builders 5–12, Maker Cadets 13–17, Master Artisans 18+) to unlock tailored missions
-- **Mission Browsing** — explore DIY skills across 6 categories: Electronics & Gadget Lab, Home Repair, Woodcraft, Cooking Lab, Robotics, and Gardening & Eco
-- **Step-by-Step Episodes** — each mission is broken into ordered lessons/episodes with clear instructions
-- **XP & Rank System** — complete missions to earn XP and level up your rank, tracked entirely on-device
-- **Hero Gear Checklist** — see exactly what materials/tools you need before starting a mission
-- **Favorites & Progress Tracking** — bookmark missions and track what you've started, finished, or still need to complete
-- **Light & Dark Comic Themes** — bold outlines, halftone textures, and punchy colors in both modes
-- **Fully Offline** — all content and progress is stored locally; no backend or account required
+- **Hero Tier Onboarding**: pick your age group once (Rookie Builders 5–12, Maker Cadets 13–17, Master Artisans 18+); it can be changed later in settings
+- **Mission Browsing**: search, random mission, lab tiles, featured mission of the day, continue and start-here rows
+- **6 Labs, 14 Missions**: Electronics & Gadget Lab, Home Repair, Woodcraft, Cooking Lab, Robotics, Gardening & Eco
+- **Mission Detail**: specs, **Hero Gear** materials checklist, and an episode list showing done / current / locked states
+- **Mission Player**: a dark step-by-step player; the last step completes the episode
+- **XP & Ranks**: XP is awarded only when a whole mission is finished, with a Mission Complete dialog and a rank-up banner
+- **Stats**: rank card, in-progress missions and a trophy case of finished missions
+- **Saved**: bookmark missions and find them again
+- **Config**: change Hero Tier, see app version, reset data
+- **Local-first**: all content and progress live on the device; no account, no tracking, no special permissions
+
+---
+
+## 🎨 Design
+
+Neo-brutalist retro-arcade style, inspired by wasmarcade.com:
+
+- Cream background, thick black borders, hard offset shadows with no blur, square corners
+- Flat color blocks with halftone dots, and a hazard-tape strip accent
+- Yellow reserved for action buttons
+- Fixed black accents: header, bottom navigation and the Mission Player
+- Light mode only
+- Fonts: **Archivo Black** (headings), **JetBrains Mono** (tags), **Press Start 2P** (optional big numbers)
+
+<!-- CONFIRM: the original README described a comic-book style with light and dark themes. This version follows the later neo-brutalist, light-only redesign. -->
 
 ---
 
@@ -34,9 +68,10 @@ Instead of plain lessons, DIYHub frames everything as **Missions** with **XP rew
 | Layer             | Choice                                      |
 | ----------------- | ------------------------------------------- |
 | Framework         | Flutter (Dart)                              |
-| State Management  | `setState` only — no Provider/Riverpod/Bloc |
+| State Management  | `setState` only (no Provider/Riverpod/Bloc) |
 | Local Persistence | `shared_preferences`                        |
 | Data Source       | Static local dataset (`skills_data.dart`)   |
+| Dev tooling       | `flutter_launcher_icons` for the app icon   |
 
 ---
 
@@ -48,19 +83,19 @@ lib/
 │
 ├── screens/
 │   ├── onboarding_screen.dart       # Hero Tier selection (first launch only)
-│   ├── home_screen.dart             # Mission discovery, category grid
-│   ├── category_screen.dart         # Full mission list, search & filters
-│   ├── skill_detail_screen.dart     # Mission overview, Hero Gear, episode list
-│   ├── lesson_screen.dart           # Step-by-step episode content
-│   ├── progress_screen.dart         # XP, rank, completed missions
-│   ├── favorites_screen.dart        # Bookmarked missions
-│   └── settings_screen.dart         # Theme toggle, Hero Tier change, about
+│   ├── home_screen.dart             # Discovery, featured mission, bottom navigation
+│   ├── category_screen.dart         # Labs and lab detail with sorting
+│   ├── skill_detail_screen.dart     # Mission detail, Hero Gear, episode list
+│   ├── lesson_screen.dart           # Mission Player (step-by-step episode content)
+│   ├── progress_screen.dart         # Stats: XP, rank, trophy case
+│   ├── favorites_screen.dart        # Saved missions
+│   └── settings_screen.dart         # Config: tier, version, reset data
 │
 ├── models/
-│   ├── skill_model.dart             # Mission data model + DifficultyRank/HeroTier enums
-│   ├── lesson_model.dart            # Episode/step data model
-│   ├── progress_model.dart          # Per-mission progress tracking
-│   └── user_stats_model.dart        # XP total, Hero Tier, computed rank
+│   ├── skill_model.dart             # Mission model + DifficultyRank / HeroTier enums
+│   ├── lesson_model.dart            # Episode / step model
+│   ├── progress_model.dart          # Per-mission progress
+│   └── user_stats_model.dart        # Total XP, Hero Tier, computed rank
 │
 ├── services/
 │   └── progress_service.dart        # shared_preferences persistence layer
@@ -77,49 +112,20 @@ lib/
 │   └── halftone_background.dart
 │
 └── constants/
-    ├── app_colors.dart               # Comic color palette (light + dark)
-    ├── app_theme.dart                # Light/dark ThemeData
-    └── skills_data.dart              # Seeded mission content
+    ├── app_colors.dart
+    ├── app_theme.dart
+    └── skills_data.dart             # Seeded mission content
 ```
 
----
+<!-- CONFIRM: file names are from the original plan; the redesign may have added, renamed or removed files. Update the tree from the real project. -->
 
-## 🚀 Getting Started
-
-### Prerequisites
-
-- [Flutter SDK](https://docs.flutter.dev/get-started/install) (3.3.0 or higher)
-- Android Studio / VS Code with the Flutter extension
-- An emulator or physical device
-
-### Setup
-
-```bash
-# Clone the repository
-git clone <your-repo-url>
-cd diyhub
-
-# Install dependencies
-flutter pub get
-
-# Generate the app launcher icon (Android + iOS)
-flutter pub run flutter_launcher_icons
-
-# Run the app
-flutter run
-```
-
-> The app icon source lives at `assets/icon/icon.png` (1024×1024), generated from `assets/icon/icon_source.svg`. Replace either file and re-run the `flutter_launcher_icons` command above to update the launcher icon.
-
-### Permissions
-
-DIYHub needs **no special device permissions** — no camera, storage, or internet access — since all content is bundled locally and all progress is saved on-device with `shared_preferences`.
+Internal code names stay simple (`SkillModel`, `LessonModel`); the game words (Mission, Episode, Hero Gear) appear only in the UI.
 
 ---
 
 ## 🎮 How Progression Works
 
-- Every mission has an **XP reward**, granted once all of its episodes are completed.
+- Every mission has an **XP reward**, granted once **all** of its episodes are completed.
 - Total XP determines your **Rank**:
 
 | Rank   | XP Range    |
@@ -128,36 +134,91 @@ DIYHub needs **no special device permissions** — no camera, storage, or intern
 | Cadet  | 500 – 1,499 |
 | Master | 1,500+      |
 
-- Progress, favorites, XP, and theme preference are all saved locally via `shared_preferences` and persist between app launches.
+- Progress, favorites, XP, and Hero Tier are saved locally and persist between launches.
+
+---
+
+## 🧰 Mission Content
+
+| Lab                      | Missions                                                                                            |
+| ------------------------ | --------------------------------------------------------------------------------------------------- |
+| Electronics & Gadget Lab | Electric Lemon Battery Clock, Mini Solar Bug Bot, DIY Sensor Nightlight, Wireless Bluetooth Boombox |
+| Home Repair              | Fix a Leaky Faucet, Patch a Drywall Hole                                                            |
+| Woodcraft                | Build a Simple Bookshelf, Carve a Wooden Coaster Set                                                |
+| Cooking Lab              | Pizza Box Solar Oven, No-Bake Energy Bites                                                          |
+| Robotics                 | Cardboard Claw Machine, Solar Mini Rover                                                            |
+| Gardening & Eco          | Grow a Mini Herb Garden, Build a Compost Bin                                                        |
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- [Flutter SDK](https://docs.flutter.dev/get-started/install) (3.3.0 or higher)
+- Android Studio or VS Code with the Flutter extension
+- An emulator, a physical device, or Chrome
+
+### Setup
+
+```bash
+# Clone the repository
+git clone <your-repo-url>
+cd diy_hub
+
+# Install dependencies
+flutter pub get
+
+# (Optional) Regenerate the launcher icon
+flutter pub run flutter_launcher_icons
+
+# Run the app
+flutter run
+
+# Or run in Chrome
+flutter run -d chrome
+```
+
+The app icon source lives at `assets/icon/icon.png` (1024×1024), generated from `assets/icon/icon_source.svg`.
+
+### Permissions
+
+DIYHub needs **no special device permissions** in its current form. All content is bundled locally and progress is saved on-device. If in-app video is added (see roadmap), internet access will be required for the video player only.
 
 ---
 
 ## 🗺️ Development Roadmap
 
-- [x] **Phase 1** — Project setup, theming, data models, local persistence, seeded content
-- [x] **Phase 2** — Home & Category screens with full comic styling
-- [x] **Phase 3** — Skill Detail & Lesson screens, XP/rank-up celebration
-- [x] **Phase 4** — Progress & Favorites screens
-- [x] **Phase 5** — Settings screen (theme toggle, Hero Tier change, data reset)
-- [x] **Phase 6** — Polish: app icon, empty/loading states, permissions review
+### Done
+
+- [x] **Phase 1**: Project setup, theming, data models, local persistence, seeded content
+- [x] **Phase 2**: Home and Labs screens
+- [x] **Phase 3**: Mission Detail, Mission Player, Mission Complete dialog, rank-up banner
+- [x] **Phase 4**: Stats and Saved screens
+- [x] **Phase 5**: Config screen (change tier, version, reset data)
+- [x] **Phase 6**: Polish (app icon, empty/loading states, permissions review)
+- [x] **Class demo**: prototype and presentation for Innovation & Entrepreneurship
+
+### Planned
+
+- [ ] **Video-guided missions**: one video per mission, each episode mapped to a start and end time; tapping an episode jumps the player to that part and pauses at the end time. Fallback: a "Watch this part" button that opens the video at that timestamp.
+- [ ] **Pakistan-focused missions**: emergency LED lamp from a power bank, unclog a sink drain, one-pot daal chawal, battery testing with a multimeter, sewing a button and hem, building a monthly budget, and more
+- [ ] **Plainer wording** (optional): Project/Parts, Beginner/Skilled/Expert, Kids/Teens/Adults
+- [ ] **Urdu language support**
+- [ ] **School pilots** and optional accounts for syncing and classes
+- [ ] **Ads and a premium plan** (premium would require Google Play billing)
+- [ ] **Backup code** to move progress to a new phone
+
+<!-- CONFIRM: tick or remove roadmap items according to what has actually been built since 23 Nov 2026 (especially video). Phase 6 status was reported differently in earlier notes. -->
+
+---
+
+## 🔒 Privacy
+
+No account, no tracking and no personal data collected. Progress is stored only on the user's device, so it is lost if the app is uninstalled (Android Auto Backup may restore it).
 
 ---
 
 ## 📄 License
 
 This project was built for academic purposes as part of a university semester project.
-
-#to run this code first type this command in terimnal
-
-```
-D:\Github\FLutter\Flutter-\DIY_Hub\diy_hub
-
-```
-
-#then type this command in terminal adn run on chrome:
-
-```
-flutter run
-```
-
-sacaca
