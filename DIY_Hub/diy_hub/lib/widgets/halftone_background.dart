@@ -49,7 +49,8 @@ class _HalftonePainter extends CustomPainter {
   final double spacing;
   final double radius;
 
-  _HalftonePainter({required this.dotColor, required this.spacing, required this.radius});
+  _HalftonePainter(
+      {required this.dotColor, required this.spacing, required this.radius});
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -70,5 +71,3 @@ class _HalftonePainter extends CustomPainter {
         oldDelegate.radius != radius;
   }
 }
-
-##halftone aadding textures 
