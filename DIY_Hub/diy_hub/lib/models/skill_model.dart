@@ -74,6 +74,15 @@ class SkillModel {
   final HeroTier minHeroTier;
   final List<LessonModel> lessons;
 
+  /// "Safety first" text shown on the Mission Detail screen.
+  final String safetyNote;
+
+  /// One line on why this mission matters in Pakistan.
+  final String pakistanNote;
+
+  /// YouTube video id (the part after "v=" in the link), or null.
+  final String? videoId;
+
   const SkillModel({
     required this.id,
     required this.title,
@@ -88,5 +97,12 @@ class SkillModel {
     required this.materialsList,
     required this.minHeroTier,
     required this.lessons,
+    this.safetyNote = '',
+    this.pakistanNote = '',
+    this.videoId,
   });
+
+  /// Full YouTube link for this mission's video, or null.
+  String? get videoUrl =>
+      videoId == null ? null : 'https://www.youtube.com/watch?v=$videoId';
 }
