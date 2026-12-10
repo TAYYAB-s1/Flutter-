@@ -1,6 +1,7 @@
 // lib/screens/lesson_screen.dart
 // MISSION PLAYER: one episode, one step at a time, on a black stage.
 //   - Top bar in the lab's color: close button + "EPISODE 2 OF 4 · TITLE"
+//   - The mission's video (when it has one) plays this part's time range
 //   - "STEP 2 OF 3_" label, a blocky step bar, and the instruction text
 //   - Bottom bar: PREVIOUS and NEXT (COMPLETE EPISODE on the last step)
 //
@@ -19,6 +20,7 @@ import '../models/skill_model.dart';
 import '../services/progress_service.dart';
 import '../widgets/brutal_button.dart';
 import '../widgets/mission_complete_dialog.dart';
+import '../widgets/mission_video_panel.dart';
 import '../widgets/segmented_step_bar.dart';
 import '../widgets/stage_grid.dart';
 
@@ -26,7 +28,8 @@ class LessonScreen extends StatefulWidget {
   final SkillModel skill;
   final int lessonIndex;
 
-  const LessonScreen({super.key, required this.skill, required this.lessonIndex});
+  const LessonScreen(
+      {super.key, required this.skill, required this.lessonIndex});
 
   @override
   State<LessonScreen> createState() => _LessonScreenState();
@@ -80,7 +83,8 @@ class _LessonScreenState extends State<LessonScreen> {
     if (!isFinalEpisode) {
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(
-          builder: (_) => LessonScreen(skill: skill, lessonIndex: widget.lessonIndex + 1),
+          builder: (_) =>
+              LessonScreen(skill: skill, lessonIndex: widget.lessonIndex + 1),
         ),
       );
       return;
@@ -92,7 +96,8 @@ class _LessonScreenState extends State<LessonScreen> {
     if (rankedUp) {
       final stats = await _progressService.getUserStats();
       newRank = stats.currentRank;
-      previousRank = stats.copyWith(totalXp: stats.totalXp - xpEarned).currentRank;
+      previousRank =
+          stats.copyWith(totalXp: stats.totalXp - xpEarned).currentRank;
     }
 
     if (!mounted) return;
@@ -111,13 +116,16 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget build(BuildContext context) {
     final skill = widget.skill;
     final lesson = skill.lessons[widget.lessonIndex];
-    final steps = lesson.steps.isEmpty ? const ['Complete this episode.'] : lesson.steps;
+    final steps =
+        lesson.steps.isEmpty ? const ['Complete this episode.'] : lesson.steps;
     final accent = skill.accentColor;
     final isFirstStep = _stepIndex == 0;
     final isLastStep = _stepIndex == steps.length - 1;
+    final videoId = skill.videoId;
 
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+      value: SystemUiOverlayStyle.dark
+          .copyWith(statusBarColor: Colors.transparent),
       child: Scaffold(
         backgroundColor: AppColors.ink,
         body: Column(
@@ -130,6 +138,22 @@ class _LessonScreenState extends State<LessonScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (videoId != null) ...[
+                        MissionVideoPanel(
+                          key: ValueKey(
+                              'video_${skill.id}_${widget.lessonIndex}'),
+                          videoId: videoId,
+                          startSeconds: lesson.videoStartSeconds,
+                          endSeconds: lesson.videoEndSeconds,
+                          shadowColor: accent,
+                        ),
+                        const SizedBox(height: 12),
+                        Text(
+                          'VIDEO NEEDS INTERNET. THE STEPS WORK OFFLINE.',
+                          style: AppText.tag(size: 11, color: AppColors.white),
+                        ),
+                        const SizedBox(height: 24),
+                      ],
                       Text.rich(
                         TextSpan(
                           text: 'STEP ${_stepIndex + 1} OF ${steps.length}',
@@ -155,9 +179,14 @@ class _LessonScreenState extends State<LessonScreen> {
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color: AppColors.ink,
-                          border: Border.all(color: AppColors.white, width: AppTheme.borderWidth),
+                          border: Border.all(
+                              color: AppColors.white,
+                              width: AppTheme.borderWidth),
                           boxShadow: [
-                            BoxShadow(color: accent, offset: const Offset(6, 6), blurRadius: 0),
+                            BoxShadow(
+                                color: accent,
+                                offset: const Offset(6, 6),
+                                blurRadius: 0),
                           ],
                         ),
                         child: Text(
@@ -202,7 +231,8 @@ class _LessonScreenState extends State<LessonScreen> {
                       color: AppColors.white,
                       border: Border.fromBorderSide(AppTheme.tagBorder),
                     ),
-                    child: const Icon(Icons.close, size: 26, color: AppColors.ink),
+                    child:
+                        const Icon(Icons.close, size: 26, color: AppColors.ink),
                   ),
                 ),
               ),
@@ -258,7 +288,9 @@ class _LessonScreenState extends State<LessonScreen> {
                 loading: _submitting,
                 onPressed: _submitting
                     ? null
-                    : (isLastStep ? _completeEpisode : () => setState(() => _stepIndex++)),
+                    : (isLastStep
+                        ? _completeEpisode
+                        : () => setState(() => _stepIndex++)),
               ),
             ),
           ],
