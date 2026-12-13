@@ -242,7 +242,7 @@ class _CategoryDetailScreenState extends State<CategoryDetailScreen> {
               MissionGrid(
                 skills: visible,
                 progress: _allProgress,
-                onOpen: _openSkill,
+                onOpen: _openSkill, 
                 onToggleFavorite: _toggleFavorite,
               ),
           ],
